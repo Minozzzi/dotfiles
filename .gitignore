@@ -13,3 +13,6 @@ node_modules/
 /A7F7DB71-9733-4FD2-B5DA-E81A41671A57/
 config/skills/synced/
 *.lock
+
+# Skills do Remotion: instaladas pelo install.sh a partir de remotion-dev/skills
+config/skills/remotion-*/

@@ -87,6 +87,16 @@ for skill_target in \
   ln -sfn "$DOTFILES_DIR/config/skills" "$skill_target"
 done
 
+# 6.1.1 Skills de terceiros: instaladas da fonte oficial e fora do git (ver .gitignore).
+# ~/.claude/skills aponta para config/skills, então instalar para o Claude Code cobre todos os harnesses.
+echo "  🎬 Instalando as skills oficiais do Remotion..."
+command -v npx >/dev/null 2>&1 || fnm use default >/dev/null 2>&1 || true
+if ! remotion_log="$(npx --yes skills@1.7.0 add remotion-dev/skills \
+  --global --agent claude-code --skill '*' --yes </dev/null 2>&1)"; then
+  echo "$remotion_log"
+  echo "  ⚠️  Não foi possível instalar as skills do Remotion. Rode ./install.sh novamente depois."
+fi
+
 # 6.2 OMP (Oh-My-Pi / coding agent)
 ln -sfn "$DOTFILES_DIR/config/omp/config.yml" "$HOME/.omp/agent/config.yml"
 ln -sfn "$DOTFILES_DIR/config/omp/models.yml" "$HOME/.omp/agent/models.yml"
