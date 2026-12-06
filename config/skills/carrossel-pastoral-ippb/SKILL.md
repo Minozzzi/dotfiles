@@ -110,7 +110,7 @@ Não acrescente "desde [ano]" nem nenhuma outra informação sobre a igreja que 
 
 1. Pegue os dados da seção 1 e proponha a divisão (seção 3). Espere o OK.
 2. Monte os slides. Se a conta tiver o canvas de design do Claude, use um quadro por slide, numa linha. Se não tiver, faça um HTML 1080×1350 por slide.
-3. Ajustes: mexa **só no que foi pedido**. Para testar cor ou layout, faça cópias à parte e deixe o original intacto até a pessoa escolher. Se a pessoa disser "volta como estava", volte exatamente.
+3. Ajustes: a primeira versão raramente sai pronta. Muita coisa é no olho e na vivência, e o carrossel é refinado **slide por slide**, com ideias e fotos da Envato que a pessoa baixa. Entregue a primeira versão como rascunho e convide a pedir ajustes por slide. Mexa **só no que foi pedido**. Para testar cor ou layout, faça cópias à parte e deixe o original intacto até a pessoa escolher. Se a pessoa disser "volta como estava", volte exatamente.
 4. Na hora de exportar, e só quando pedirem: gere os PNGs 1080×1350 (por exemplo, com Chrome headless e as fontes Archivo do pacote @fontsource/archivo), em um zip com nomes `IPPB-pastoral-NNN-slide-01.png` e a legenda. Não gere zip nem pacote de PNGs sem pedido.
 5. Nunca publique nada no Instagram.
 
@@ -124,7 +124,8 @@ Ordem fixa:
 4. "Deslize para ler a pastoral completa."
 5. "Domingo na IPPB: Escola Bíblica às 9h e Culto às 18h30. Av. Brasil, 67, Centro."
 6. "Envie para alguém que precisa ouvir isso hoje."
-7. Exatamente 5 hashtags, sem acento nem emoji: #IPPatoBranco #igrejapresbiteriana #pregacao + 2 do tema.
+7. Sete linhas só com um ponto (".") logo abaixo do "Envie...", uma linha em branco e então as hashtags (pedido do usuário em 05/12). Use aspas curvas “ ” no versículo e maiúsculas reverentes nele (Ele, Sua).
+8. Exatamente 5 hashtags, sem acento nem emoji: #IPPatoBranco #igrejapresbiteriana #pregacao + 2 do tema.
 
 Exemplo, pastoral 202:
 
@@ -146,6 +147,7 @@ Envie para alguém que precisa ouvir isso hoje.
 
 ## 8. Publicação (lembrar a pessoa no fim)
 
-- Terça-feira, 18h.
+- Terça-feira, 09h.
 - Em collab com o autor da pastoral.
 - Localização: "Igreja Presbiteriana de Pato Branco".
+- **Antes de agendar, o Rodrigo (que faz os boletins) valida o carrossel.** Nunca agende nem publique: entregue para a pessoa mandar ao Rodrigo.

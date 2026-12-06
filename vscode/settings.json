@@ -661,4 +661,6 @@
     "markdown",
     "scminput"
   ],
+  "chat.useHooks": true,
+  "chat.hookFilesLocations": {"~/.copilot/hooks": true}
 }
