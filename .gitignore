@@ -16,3 +16,10 @@ config/skills/synced/
 
 # Skills do Remotion: instaladas pelo install.sh a partir de remotion-dev/skills
 config/skills/remotion-*/
+
+# Skills: config/.skills-all é gerado pelo install.sh (symlinks de config/skills + config/skills-agents)
+config/.skills-all/
+config/skills/.trash/
+
+# Backups locais do estado do Maestri
+/A7F7DB71-9733-4FD2-B5DA-E81A41671A57.bak-*/
