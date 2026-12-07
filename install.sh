@@ -68,27 +68,54 @@ mkdir -p "$HOME/.agents"
 mkdir -p "$HOME/.copilot"
 mkdir -p "$HOME/.config/opencode"
 
-# 6.1 Unificando e linkando Skills compartilhadas entre todos os harnesses
-for skill_target in \
-  "$HOME/.agents/skills" \
-  "$HOME/.gemini/config/skills" \
-  "$HOME/.gemini/skills" \
-  "$HOME/.claude/skills" \
-  "$HOME/.omp/skills" \
-  "$HOME/.omp/agent/skills" \
-  "$HOME/.omp/agent/managed-skills" \
-  "$HOME/.copilot/skills" \
-  "$HOME/.config/opencode/instructions"; do
+# 6.1 Skills
+#   config/skills         → compartilhadas por todos os harnesses, inclusive o Claude Code.
+#   config/skills-agents  → só para os outros harnesses. O Claude Code já recebe essas skills
+#                           pelos plugins superpowers e anthropic-skills; repeti-las nele só
+#                           gasta contexto e deixa duas skills com o mesmo nome.
+#   config/.skills-all    → gerado aqui (fora do git): um symlink por skill das duas pastas.
+#
+# ~/.claude/skills aponta direto para config/skills; os demais apontam para config/.skills-all.
+SKILLS_ALL_DIR="$DOTFILES_DIR/config/.skills-all"
+
+link_skill_dir() {
+  local skill_target="$1" source_dir="$2"
   if [[ -d "$skill_target" && ! -L "$skill_target" ]]; then
     echo "  📦 Fazendo backup de diretório existente de skills em $skill_target..."
     mv "$skill_target" "${skill_target}.backup.$(date +%Y%m%d%H%M%S)"
   fi
   mkdir -p "$(dirname "$skill_target")"
-  ln -sfn "$DOTFILES_DIR/config/skills" "$skill_target"
+  ln -sfn "$source_dir" "$skill_target"
+}
+
+# Recria config/.skills-all. Rode de novo (./install.sh) depois de adicionar uma skill nova.
+sync_agent_skills() {
+  mkdir -p "$SKILLS_ALL_DIR"
+  find "$SKILLS_ALL_DIR" -mindepth 1 -maxdepth 1 -type l -delete
+  local skill_dir
+  for skill_dir in "$DOTFILES_DIR/config/skills"/*/ "$DOTFILES_DIR/config/skills-agents"/*/; do
+    [[ -d "$skill_dir" ]] || continue
+    ln -sfn "${skill_dir%/}" "$SKILLS_ALL_DIR/$(basename "$skill_dir")"
+  done
+}
+
+sync_agent_skills
+link_skill_dir "$HOME/.claude/skills" "$DOTFILES_DIR/config/skills"
+for skill_target in \
+  "$HOME/.agents/skills" \
+  "$HOME/.gemini/config/skills" \
+  "$HOME/.gemini/skills" \
+  "$HOME/.omp/skills" \
+  "$HOME/.omp/agent/skills" \
+  "$HOME/.omp/agent/managed-skills" \
+  "$HOME/.copilot/skills" \
+  "$HOME/.config/opencode/instructions"; do
+  link_skill_dir "$skill_target" "$SKILLS_ALL_DIR"
 done
 
 # 6.1.1 Skills de terceiros: instaladas da fonte oficial e fora do git (ver .gitignore).
-# ~/.claude/skills aponta para config/skills, então instalar para o Claude Code cobre todos os harnesses.
+# ~/.claude/skills aponta para config/skills, então instalar para o Claude Code coloca as skills
+# na pasta compartilhada; o sync_agent_skills logo depois leva elas para os outros harnesses.
 echo "  🎬 Instalando as skills oficiais do Remotion..."
 command -v npx >/dev/null 2>&1 || fnm use default >/dev/null 2>&1 || true
 if ! remotion_log="$(npx --yes skills@1.7.0 add remotion-dev/skills \
@@ -96,6 +123,7 @@ if ! remotion_log="$(npx --yes skills@1.7.0 add remotion-dev/skills \
   echo "$remotion_log"
   echo "  ⚠️  Não foi possível instalar as skills do Remotion. Rode ./install.sh novamente depois."
 fi
+sync_agent_skills
 
 # 6.2 OMP (Oh-My-Pi / coding agent)
 ln -sfn "$DOTFILES_DIR/config/omp/config.yml" "$HOME/.omp/agent/config.yml"
