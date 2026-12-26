@@ -1,0 +1,13 @@
+{
+  "allowNonWorkspaceAccess": true,
+  "artifactReviewPolicy": "agent-decides",
+  "model": "Gemini 4 Argon (Medium)",
+  "notifications": true,
+  "queuedMessages": "send-immediately",
+  "statusLine": {
+    "type": "",
+    "command": "",
+    "enabled": true
+  },
+  "toolPermission": "always-proceed"
+}

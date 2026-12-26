@@ -151,6 +151,7 @@ work on a portal on any floor; a device without a hinge answers `pose` with an e
 - `maestri portal screenshot "Sim"` — capture a PNG (returns temp file path)
 - `maestri portal info "Sim"` — device name, runtime, state, display size, and the `udid` on its first line
 - `maestri portal boot "Sim"` / `shutdown "Sim"` — power the device on or off
+- `maestri portal unload "Sim"` / `load "Sim"` — disconnect or reconnect the portal display without shutting down the device
 
 ### Android
 Everything above works the same on Android. Four things differ:
