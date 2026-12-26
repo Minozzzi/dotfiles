@@ -156,9 +156,19 @@ Moves a floor without a checkout of its own (a plain floor, or one made with `--
 maestri floor set-dir "Checkout Flow" worktrees/checkout-flow-v2
 ```
 
-### `maestri floor list`
+### `maestri floor list [--workspace "Name" [--space "Space"] | --all]`
 
-Lists the ground floor and every floor of your workspace with branch, clone path or folder, the folder it's based on when it isn't the workspace's, node count, and status, marking a floor that is `unloaded` (nothing running; an `ask` to an agent there wakes it).
+Lists the ground floor and every floor of your workspace with branch, clone path or folder, the folder it's based on when it isn't the workspace's, node count, and status. `--workspace` lists another workspace's floors instead (`--space` when two spaces have one of that name), and `--all` every workspace's. Each floor says where it stands:
+
+- `loaded`: at least one terminal on it is running, or it has no terminals.
+- `unloaded (asleep)`: nothing is running. It wakes when the user opens it or an `ask` reaches an agent there. After Maestri restarts, every floor but the ones on screen is asleep.
+- `unloaded (kept unloaded)`: the user set it to stay that way, and an `ask` doesn't wake it.
+
+```
+maestri floor list
+maestri floor list --workspace "Acme App"
+maestri floor list --all
+```
 
 ### `maestri floor status ["Text"] [--state working|blocked|review|done] [--progress 2/5] [--floor "Name"] [--clear]`
 
@@ -177,6 +187,17 @@ Unloads a floor, like its Unload menu item. Not the floor you are on.
 
 ```
 maestri floor unload "Refactor Auth"
+```
+
+### `maestri floor load "Name" [--workspace "Name"] [--space "Space"]`
+
+Loads a floor in the background, the inverse of `unload`: its terminals and web portals start, agents return to their last sessions, and the user's screen stays where it is. `"Ground"` loads the ground level, and `--workspace` a floor of another workspace (`--space` when two spaces have one of that name). On a floor that is partly running, the rest starts. A floor kept unloaded loads too, which undoes the user's choice, so load one only when they ask. A single terminal or portal the user unloaded by hand stays unloaded. The reply says what is starting; give the agents a moment before you `ask` them. Right after an `unload` it may ask you to try again, while sessions are still being saved.
+
+Every agent on the floor starts, so load the floors you need, not all of them at once.
+
+```
+maestri floor load "Refactor Auth"
+maestri floor load "Ground" --workspace "Acme App"
 ```
 
 ### Opening a pull request from your floor

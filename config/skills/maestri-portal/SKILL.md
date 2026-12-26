@@ -25,6 +25,28 @@ maestri portal create http://localhost:3000 "Mobile" --size 390x844
 
 After creating, run `maestri list` to confirm the portal name, then use it with all other portal commands.
 
+## Duplicating a portal
+
+`maestri portal duplicate "Portal" ["Name"] [--stack ["Fichário"]]`: copy a web portal with its session. The copy opens where the original is and is signed in wherever the original is, because the two share one session: signing out of one signs out of both, and they cannot hold two different accounts. Use it to give a page a second viewport or a second place on the canvas without logging in again. It lands beside the original unless `--stack` files it.
+
+To rename a portal, or color its tab, use `maestri arrange "Portal" --name "New Name"` and `--color` (add `--portal` when something else shares the name).
+
+## Fichários of portals
+
+A fichário holds several web portals as pages behind one another, with a tab for each. Only the front page is on screen for the user; every page keeps its own size, and you drive a page behind the front one by name exactly like any other portal. `maestri list` prints the pages under `fichário "Name":` and marks the one in `front`; `maestri portal info` says whether a page is on screen.
+
+- `maestri portal create URL ["Name"] --stack ["Fichário"]`: create a portal as a page of that fichário (created if missing). Bare `--stack` uses the one fichário you can reach.
+- `maestri portal stack "Portal" ["Fichário"]`: file (or move) an existing portal into a fichário.
+- `maestri portal unstack "Portal"`: free a portal from its fichário.
+- `maestri portal close --stack "Fichário"`: close a fichário and every portal in it. **Destructive, only when the user explicitly asks.**
+
+A page you file takes the first tab and comes to the front, and a page behind the front one comes to the front when you act on it (navigate, click, type, edit and the like; reading it with snapshot, screenshot, text, html, info or logs does not turn it). The one exception is a fichário the user is working in: it keeps the page they chose, the filing reply says so, and `maestri portal info` tells you whether your page is on screen. A fichário of notes is a different kind and takes no portals.
+
+```
+maestri portal create http://localhost:3000 "Desktop" --stack "Checkout QA"
+maestri portal create http://localhost:3000 "Phone" --size 390x844 --stack "Checkout QA"
+```
+
 ## Editing a portal
 
 `maestri portal edit "Portal" --url URL` — point a connected portal at a new URL.
@@ -71,7 +93,8 @@ viewport: 780x520  url: https://example.com  title: Example
 - `maestri portal navigate "Portal" "url"` — go to URL
 - `maestri portal back "Portal"` / `forward` — go back or forward in the portal's history
 - `maestri portal reload "Portal"` — reload the page (also retries one that failed to load)
-- `maestri portal info "Portal"` — get current URL, title, viewport size
+- `maestri portal info "Portal"` — get current URL, title, viewport size, and loaded state
+- `maestri portal unload "Portal"` / `load "Portal"` (or `--stack "Fichário"`) — unload a portal's page to free resources (keeps URL and session), or load it back
 - `maestri portal screenshot "Portal"` — capture screenshot (returns temp file path)
 
 ### Interaction
@@ -123,4 +146,4 @@ Use `screenshot` when you need to see the visual layout. Use `snapshot` when you
 
 ## Popups
 
-If a page opens a popup (e.g. an OAuth login), it appears in `maestri list` as a new portal named `[Parent] #2`. Target it by name like any other portal. Popups close automatically when the site is done with them.
+If a page opens a popup (e.g. an OAuth login), it joins the page's fichário as the next page, named `[Parent] #2`, and `maestri list` shows it there. Target it by name like any other portal. Popups close automatically when the site is done with them.
