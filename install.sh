@@ -68,6 +68,70 @@ mkdir -p "$HOME/.agents"
 mkdir -p "$HOME/.copilot"
 mkdir -p "$HOME/.config/opencode"
 
+backup_path() {
+  echo "$1.backup.$(date +%Y%m%d%H%M%S)"
+}
+
+# Cria o symlink; se no destino houver um arquivo de verdade, guarda um backup antes.
+link_file() {
+  local source_file="$1" target="$2"
+  if [[ -f "$target" && ! -L "$target" ]] && ! cmp -s "$source_file" "$target"; then
+    local backup="$(backup_path "$target")"
+    echo "  📦 Fazendo backup de $target em $backup..."
+    cp -p "$target" "$backup"
+  fi
+  ln -sfn "$source_file" "$target"
+}
+
+# Settings que o próprio app reescreve não viram symlink: o app troca o link por um arquivo
+# comum e o repo para de acompanhar. Aqui o arquivo é mesclado, nesta ordem de prioridade:
+#   1. repo (config/...)            → vence; o repo é público, então nada privado aqui
+#   2. arquivo atual da máquina     → mantém o que o repo não define
+#   3. config/local/ (fora do git)  → só preenche o que faltar, ex.: máquina nova
+# Listas do repo e da máquina são unidas, então nenhuma permissão local se perde.
+merge_settings() {
+  local base="$1" private="$2" target="$3"
+  local empty='{}' current merged
+  mkdir -p "$(dirname "$target")"
+
+  if ! command -v jq >/dev/null 2>&1; then
+    echo "  ⚠️  jq não encontrado: $target não foi alterado."
+    return 0
+  fi
+
+  current="$empty"
+  [[ -s "$target" ]] && current="$(<"$target")"
+  [[ -f "$private" ]] && private="$(<"$private")" || private="$empty"
+
+  if ! merged="$(jq -n --slurpfile base "$base" \
+    --argjson private "$private" --argjson current "$current" '
+      def merge($a; $b):
+        if ($a | type) == "object" and ($b | type) == "object" then
+          reduce ($b | keys_unsorted[]) as $k ($a;
+            .[$k] = if has($k) then merge(.[$k]; $b[$k]) else $b[$k] end)
+        elif ($a | type) == "array" and ($b | type) == "array" then $a + ($b - $a)
+        else $b end;
+      merge($private * $current; $base[0])')"; then
+    echo "  ⚠️  JSON inválido: $target não foi alterado."
+    return 0
+  fi
+
+  # Nada mudou e já é um arquivo comum: não mexe
+  if [[ -f "$target" && ! -L "$target" ]] &&
+    [[ "$(jq -S . <<<"$merged")" == "$(jq -S . <<<"$current")" ]]; then
+    return 0
+  fi
+
+  if [[ -e "$target" ]]; then
+    local backup="$(backup_path "$target")"
+    echo "  📦 Fazendo backup de $target em $backup..."
+    cp -pL "$target" "$backup"
+  fi
+  local tmp="$(mktemp "$target.XXXXXX")"
+  print -r -- "$merged" > "$tmp"
+  mv -f "$tmp" "$target"
+}
+
 # 6.1 Skills
 #   config/skills         → compartilhadas por todos os harnesses, inclusive o Claude Code.
 #   config/skills-agents  → só para os outros harnesses. O Claude Code já recebe essas skills
@@ -131,7 +195,10 @@ ln -sfn "$DOTFILES_DIR/config/omp/models.yml" "$HOME/.omp/agent/models.yml"
 ln -sfn "$DOTFILES_DIR/config/omp/mcp.json" "$HOME/.omp/agent/mcp.json"
 
 # 6.3 Claude Code
-ln -sfn "$DOTFILES_DIR/config/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link_file "$DOTFILES_DIR/config/claude/CLAUDE.md" "$HOME/.claude/CLAUDE.md"
+link_file "$DOTFILES_DIR/config/claude/statusline-command.sh" "$HOME/.claude/statusline-command.sh"
+merge_settings "$DOTFILES_DIR/config/claude/settings.json" \
+  "$DOTFILES_DIR/config/local/claude-settings.json" "$HOME/.claude/settings.json"
 
 # ~/.claude.json é estado de runtime do Claude (caches, conta, histórico por projeto):
 # não vira symlink. Os MCPs de usuário vêm de config/claude/mcp.json e são sincronizados aqui.
@@ -147,11 +214,14 @@ fi
 if [[ -d "$HOME/.gemini/config/plugins" && ! -L "$HOME/.gemini/config/plugins" ]]; then
   mv "$HOME/.gemini/config/plugins" "$HOME/.gemini/config/plugins.backup.$(date +%Y%m%d%H%M%S)"
 fi
-ln -sfn "$DOTFILES_DIR/config/gemini/config.json" "$HOME/.gemini/config/config.json"
-ln -sfn "$DOTFILES_DIR/config/gemini/mcp_config.json" "$HOME/.gemini/config/mcp_config.json"
-ln -sfn "$DOTFILES_DIR/config/gemini/settings.json" "$HOME/.gemini/settings.json"
-ln -sfn "$DOTFILES_DIR/config/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
-ln -sfn "$DOTFILES_DIR/config/gemini/GEMINI.md" "$HOME/GEMINI.md"
+merge_settings "$DOTFILES_DIR/config/gemini/config.json" \
+  "$DOTFILES_DIR/config/local/gemini-config.json" "$HOME/.gemini/config/config.json"
+merge_settings "$DOTFILES_DIR/config/gemini/antigravity-cli-settings.json" \
+  "$DOTFILES_DIR/config/local/antigravity-cli-settings.json" "$HOME/.gemini/antigravity-cli/settings.json"
+link_file "$DOTFILES_DIR/config/gemini/mcp_config.json" "$HOME/.gemini/config/mcp_config.json"
+link_file "$DOTFILES_DIR/config/gemini/settings.json" "$HOME/.gemini/settings.json"
+link_file "$DOTFILES_DIR/config/gemini/AGENTS.md" "$HOME/.gemini/config/AGENTS.md"
+link_file "$DOTFILES_DIR/config/gemini/GEMINI.md" "$HOME/GEMINI.md"
 ln -sfn "$DOTFILES_DIR/config/gemini/plugins" "$HOME/.gemini/config/plugins"
 
 # 6.5 OpenCode (opcional)

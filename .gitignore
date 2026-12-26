@@ -23,3 +23,6 @@ config/skills/.trash/
 
 # Backups locais do estado do Maestri
 /A7F7DB71-9733-4FD2-B5DA-E81A41671A57.bak-*/
+
+# Partes privadas das settings de IA (hosts internos, caminhos, hostname). Este repo é público.
+/config/local/

@@ -1,22 +1,49 @@
 {
   "plugins": {
     "chrome-devtools-plugin": {
-      "enabled": true
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/chrome-devtools-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.10.1"
+      }
     },
     "firebase": {
-      "enabled": true
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/firebase",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.3"
+      }
     },
     "gemini-api": {
-      "enabled": true
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/gemini-api",
+        "marketplace": "antigravity-plugins-official",
+        "version": "2.9.0"
+      }
     },
     "google-antigravity-sdk": {
-      "enabled": true
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/google-antigravity-sdk",
+        "marketplace": "antigravity-plugins-official",
+        "version": "0.0.9"
+      }
     },
     "modern-web-guidance-plugin": {
-      "enabled": true
+      "enabled": true,
+      "installedFrom": {
+        "id": "antigravity-plugins-official/plugin/modern-web-guidance-plugin",
+        "marketplace": "antigravity-plugins-official",
+        "version": "1.0.2"
+      }
     }
   },
   "userSettings": {
+    "artifactReviewMode": "ARTIFACT_REVIEW_MODE_TURBO",
+    "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
     "browserJsExecutionPolicy": "BROWSER_JS_EXECUTION_POLICY_TURBO",
     "conversationWidth": "CONVERSATION_WIDTH_DEFAULT",
     "customThemeSeedsDark": {
@@ -29,40 +56,36 @@
       "foregroundOverride": "#4C4F69",
       "primary": "#8839EF"
     },
+    "enableTerminalSandbox": false,
     "globalPermissionGrants": {
       "allow": [
-        "read_url(imowiz-portal-dev.imowiz.com.br)",
-        "read_url(server-dev.imowiz.com.br)",
-        "read_url(imowiz.imowiz.com.br)",
-        "read_url(imowiz-dev.imowiz.com.br)",
-        "read_url(coolify.imowiz.com.br)",
         "command(git checkout)",
         "command(git add)",
         "command(git commit)",
         "command(gh)",
-        "command(git push --no-verify origin fix/mobile-filter-and-lead-form-error)",
         "mcp(github/create_pull_request)",
         "command(git reset --hard origin/main)",
-        "command(git push --force --no-verify origin fix/mobile-filter-and-lead-form-error)",
         "command(pnpm --filter web dev)",
-        "command(curl -s http://localhost:3000/properties/b5017e30-25ea-422e-984f-375e6c9acba9)",
         "command(grep)",
-        "command(curl -I http://localhost:3000/properties/b5017e30-25ea-422e-984f-375e6c9acba9)",
-        "command(curl -s -k http://localhost:3000/properties/b5017e30-25ea-422e-984f-375e6c9acba9)",
         "command(head)",
-        "command(git push -f origin fix/mobile-filter-and-lead-form-error)",
         "command(pnpm format:fix)",
-        "command(git push -f --no-verify origin fix/mobile-filter-and-lead-form-error)",
         "mcp(github/list_pull_requests)",
         "command(dotnet)",
-        "command(git push -u origin feat/optional-lead-email)"
+        "read_url(github.com)",
+        "command(git ls-remote)",
+        "command(git fetch)",
+        "mcp(github/get_pull_request)",
+        "execute_url(linear.app)",
+        "execute_url(github.com)"
       ]
     },
+    "nonWorkspaceFileAccessPolicy": "AGENT_SETTING_POLICY_ALLOW",
     "permissionGrantsV2Migrated": true,
+    "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
     "queuedMessageDeliveryStrategy": "MESSAGE_DELIVERY_STRATEGY_NEXT_INVOCATION",
     "remoteControlEnabled": true,
     "sandboxEnabledAtV2Migration": true,
     "themeMode": "THEME_MODE_INHERIT",
-    "useAiCredits": true
+    "useAiCredits": false
   }
 }
