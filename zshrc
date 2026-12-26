@@ -75,15 +75,16 @@ setopt HIST_REDUCE_BLANKS
 bindkey '^ ' autosuggest-accept
 
 # --- Aliases ---
+# No Claude Code (CLAUDECODE definido), ls e cat ficam os originais do sistema.
 if command -v eza &> /dev/null; then
-  alias ls="eza --icons"
+  [[ -z "$CLAUDECODE" ]] && alias ls="eza --icons"
   alias ll="eza -lh --icons --git"
   alias la="eza -lah --icons --git"
   alias tree="eza --tree --icons"
 fi
 
 if command -v bat &> /dev/null; then
-  alias cat="bat --paging=never"
+  [[ -z "$CLAUDECODE" ]] && alias cat="bat --paging=never"
 fi
 
 alias ..="cd .."
