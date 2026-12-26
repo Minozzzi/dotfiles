@@ -1,3 +1,5 @@
+# Shell history sync and search (used by the Claude Code hooks)
+brew "atuin"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Modern, maintained replacement for ls
