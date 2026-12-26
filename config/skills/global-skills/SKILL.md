@@ -17,7 +17,7 @@ Loaded per-project. Most already in this repo's `.agents/skills/`.
 | `caveman-review` | `.agents/skills/caveman-review/SKILL.md` | `/caveman-review [files]` |
 | `caveman-stats` | `.agents/skills/caveman-stats/SKILL.md` | `/caveman-stats` |
 | `cavecrew` | `.agents/skills/cavecrew/SKILL.md` | delegate to subagent / spawn investigator/builder/reviewer |
-| `caveman-init` | `~/.gemini/antigravity-cli/plugins/caveman/skills/caveman-init/SKILL.md` | Drop caveman activation into current repo |
+| `caveman-init` | `~/.gemini/skills/caveman-init/SKILL.md` | Drop caveman activation into current repo |
 
 ---
 
@@ -45,13 +45,14 @@ Workflow: structural feedback → revised text → change justification.
 
 ## Antigravity Superpowers (dev workflow)
 
-**Location:** `~/.gemini/antigravity-cli/plugins/superpowers/skills/<name>/SKILL.md`
+**Location:** `~/.gemini/skills/<name>/SKILL.md` (Claude Code gets these from the `superpowers` plugin)
 
 When a task matches a superpower below, load its SKILL.md and follow workflow.
 
 | Skill | When to use |
 |-------|------------|
 | `brainstorming` | Before ANY creative work — features, components, architecture |
+| `diagnosing-superpowers` | A superpowers session went wrong and you need to find out why |
 | `dispatching-parallel-agents` | 2+ independent tasks with no shared state |
 | `executing-plans` | Have a written plan, need step-by-step execution with review |
 | `finishing-a-development-branch` | Implementation done, tests pass — complete branch, commit, PR |
@@ -69,7 +70,7 @@ When a task matches a superpower below, load its SKILL.md and follow workflow.
 
 ## Chrome DevTools MCP — Browser debugging
 
-**Location:** `~/.gemini/antigravity-cli/plugins/chrome-devtools-mcp/skills/<name>/SKILL.md`
+**Location:** `~/.gemini/skills/<name>/SKILL.md`
 
 Requires MCP server `chrome-devtools` configured. Use for web debugging.
 
@@ -128,7 +129,7 @@ Hooks rewrite transparently: `git status` → `rtk git status`.
 
 ## Figma — Design integration (9 skills)
 
-**Location:** `~/.gemini/extensions/Figma/skills/<name>/SKILL.md`
+**Location:** `~/.gemini/skills/<name>/SKILL.md`
 
 MCP via npx (`figma-mcp`) with PAT, or HTTP OAuth at `https://mcp.figma.com/mcp`.
 
@@ -148,7 +149,7 @@ MCP via npx (`figma-mcp`) with PAT, or HTTP OAuth at `https://mcp.figma.com/mcp`
 
 ## Extra MCP servers
 
-Configured in `opencode.jsonc`. Tokens in `~/.gemini/antigravity-cli/plugins/<name>/mcp_config.json` or `~/.gemini/config/mcp_config.json`.
+Configured in `opencode.jsonc`. For Antigravity, `~/.gemini/config/mcp_config.json`. Tokens come from environment variables set in `~/.zshrc.work`.
 
 | Server | How | What it provides |
 |--------|-----|-----------------|
