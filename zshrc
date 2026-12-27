@@ -111,10 +111,9 @@ command -v starship >/dev/null 2>&1 && eval "$(starship init zsh)"
 # --- Isolamento para variáveis exclusivas do Mac da empresa ---
 [[ -f ~/.zshrc.work ]] && source ~/.zshrc.work
 
-if [[ -f "$HOME/.atuin/bin/env" ]]; then
-  . "$HOME/.atuin/bin/env"
-  command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
-fi
+# Atuin: o instalador próprio usa ~/.atuin/bin; o do Homebrew já está no PATH.
+[[ -f "$HOME/.atuin/bin/env" ]] && . "$HOME/.atuin/bin/env"
+command -v atuin >/dev/null 2>&1 && eval "$(atuin init zsh)"
 
 # PR reviews in OMP with saved prompts (omp-review, omp-review-final).
 source "${${(%):-%x}:A:h}/config/zsh/pr-review.zsh"
